@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-familjen);
+
+  /* Titli palette: warm, earthy, tactile */
+  --color-ink: #23150e;
+  --color-cocoa: #4a2a1d;
+  --color-cocoa-deep: #341d14;
+  --color-bark: #6b4030;
+  --color-clay: #c0603a;
+  --color-clay-dark: #9c4a2b;
+  --color-caramel: #d89d5e;
+  --color-mustard: #f2b448;
+  --color-moss: #3f8a4f;
+  --color-moss-dark: #2e6a3b;
+  --color-sky: #8cc3e6;
+  --color-plum: #8a4f7d;
+  --color-paper: #ffffff;
+  --color-fog: #f1edea;
+  --color-line: #e6dfda;
+  --color-muted: #7d6a60;
+  --color-suit-red: #d1412f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cocoa);
+  color: var(--color-ink);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-familjen), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Felt: flat colour, a darker rim and a fine weave. No glows. */
+.felt {
+  background-color: var(--color-moss);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  box-shadow:
+    inset 0 0 0 6px var(--color-moss-dark),
+    inset 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Tactile, offset shadow used on paper surfaces and buttons */
+.lift {
+  box-shadow: 0 3px 0 rgba(35, 21, 14, 0.18);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+input[type="range"] {
+  accent-color: var(--color-clay);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mustard);
+  outline-offset: 2px;
+}
+
+/* Text fields show focus with their own border instead. */
+input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
 }

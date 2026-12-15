@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Titli Poker: the beginner's guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #23150e; --cocoa: #4a2a1d; --cocoa-deep: #341d14; --bark: #6b4030;
+    --clay: #c0603a; --caramel: #d89d5e; --mustard: #f2b448; --moss: #3f8a4f; --moss-dark: #2e6a3b;
+    --sky: #8cc3e6; --plum: #8a4f7d; --fog: #f1edea; --line: #e6dfda; --muted: #7d6a60; --red: #d1412f;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Figtree", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; background: #888; }
+  h1, h2, h3, h4, .display { font-family: "Familjen Grotesk", sans-serif; letter-spacing: -0.02em; line-height: 1.02; font-weight: 700; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; page-break-after: always; break-after: page; margin: 0 auto 12px; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .pad { padding: 20mm 18mm 22mm; }
+  .bg-caramel { background: var(--caramel); }
+  .bg-cocoa { background: var(--cocoa); color: #fff; }
+  .bg-moss { background: var(--moss); color: #fff; }
+  .bg-clay { background: var(--clay); color: #fff; }
+
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8pt; font-weight: 600; opacity: .55; }
+
+  .h-page { font-size: 34pt; max-width: 19ch; }
+  .lede { font-size: 13pt; line-height: 1.5; margin-top: 5mm; max-width: 52ch; opacity: .85; }
+  .muted { color: var(--muted); }
+  .bg-cocoa .muted, .bg-moss .muted, .bg-clay .muted { color: rgba(255,255,255,.7); }
+  p + p { margin-top: 2.5mm; }
+  b { font-weight: 700; }
+
+  /* playing cards */
+  .card { display: inline-block; position: relative; background: #fff; border: 1px solid rgba(35,21,14,.12); box-shadow: 0 1.5px 0 rgba(35,21,14,.22); vertical-align: middle; flex-shrink: 0; }
+  .card .r { position: absolute; display: flex; flex-direction: column; align-items: center; font-family: "Familjen Grotesk"; font-weight: 700; line-height: 1; }
+  .card svg { display: block; }
+  .card .pip { position: absolute; right: 13%; bottom: 11%; }
+  [data-suit] svg { width: 100%; height: 100%; display: block; }
+  .card.red { color: var(--red); } .card.blk { color: var(--ink); }
+  .card.dim { opacity: .32; }
+  .card.hl { outline: 2.5px solid var(--mustard); outline-offset: 0; }
+  .card.back { background: var(--clay); border-color: var(--clay); }
+  .card.back::after { content: ""; position: absolute; inset: 3px; border: 1.2px solid rgba(255,255,255,.5); border-radius: inherit; }
+  .card.empty { background: transparent; border: 1.6px dashed rgba(255,255,255,.55); box-shadow: none; }
+  .c-xs { width: 7.5mm; height: 10.5mm; border-radius: 1.4mm; } .c-xs .r { top: .6mm; left: .9mm; font-size: 7pt; } .c-xs .r svg { width: 1.9mm; height: 1.9mm; margin-top: .3mm; } .c-xs .pip svg { width: 3.4mm; height: 3.4mm; }
+  .c-s { width: 10mm; height: 14mm; border-radius: 1.8mm; } .c-s .r { top: .8mm; left: 1.1mm; font-size: 9pt; } .c-s .r svg { width: 2.4mm; height: 2.4mm; margin-top: .4mm; } .c-s .pip svg { width: 4.6mm; height: 4.6mm; }
+  .c-m { width: 13mm; height: 18.2mm; border-radius: 2.2mm; } .c-m .r { top: 1.1mm; left: 1.4mm; font-size: 12pt; } .c-m .r svg { width: 3mm; height: 3mm; margin-top: .4mm; } .c-m .pip svg { width: 6mm; height: 6mm; }
+  .c-l { width: 17mm; height: 23.8mm; border-radius: 2.8mm; } .c-l .r { top: 1.4mm; left: 1.8mm; font-size: 15pt; } .c-l .r svg { width: 3.8mm; height: 3.8mm; margin-top: .5mm; } .c-l .pip svg { width: 8mm; height: 8mm; }
+  .c-xl { width: 24mm; height: 33.6mm; border-radius: 3.6mm; } .c-xl .r { top: 2mm; left: 2.4mm; font-size: 21pt; } .c-xl .r svg { width: 5mm; height: 5mm; margin-top: .6mm; } .c-xl .pip svg { width: 11.5mm; height: 11.5mm; }
+  .hand { display: inline-flex; gap: 1.4mm; }
+  .hand.tight { gap: 1mm; }
+
+  .felt { background: var(--moss); border-radius: 6mm; box-shadow: inset 0 0 0 1.6mm var(--moss-dark); }
+  .avatar { display: inline-grid; place-items: center; border-radius: 50%; font-family: "Familjen Grotesk"; font-weight: 700; flex-shrink: 0; }
+
+  .rule { height: 1px; background: var(--line); }
+  .bg-cocoa .rule { background: rgba(255,255,255,.14); }
+
+  .phone { width: 74mm; border-radius: 8.5mm; background: var(--ink); padding: 2.2mm; box-shadow: 0 2mm 0 rgba(35,21,14,.25); flex-shrink: 0; }
+  .phone .screen { border-radius: 6.5mm; overflow: hidden; background: #fff; aspect-ratio: 390 / 844; }
+  .phone img { width: 100%; display: block; }
+  .phone.crop .screen { aspect-ratio: 390 / 640; }
+  .caption { font-size: 9.5pt; line-height: 1.45; margin-top: 4mm; }
+  .caption h4 { font-size: 12.5pt; margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="page bg-caramel">
+  <div style="position:absolute; left:18mm; top:16mm; display:flex; align-items:center; gap:2.5mm;">
+    <span data-butterfly style="width:11mm;height:11mm"></span>
+    <span class="display" style="font-size:15pt;">Titli Poker</span>
+  </div>
+
+  <svg viewBox="0 0 400 300" style="position:absolute; right:-14mm; top:34mm; width:175mm;">
+    <path d="M120 40C190-5 330-10 380 50c45 54 25 160-40 205-70 48-210 50-260 0C30 205 50 85 120 40z" fill="#3f8a4f"/>
+    <path d="M150 70c45-25 140-28 175 10 32 35 18 110-25 140-48 33-140 33-172 0-30-31-23-120 22-150z" fill="#2e6a3b" opacity=".35"/>
+  </svg>
+  <div style="position:absolute; right:42mm; top:66mm; display:flex;">
+    <div style="transform: rotate(-15deg) translateY(4mm); margin-right:-7mm"><span data-card="As" data-size="xl"></span></div>
+    <div style="transform: translateY(-4mm); margin-right:-7mm; position:relative; z-index:1"><span data-card="Kh" data-size="xl"></span></div>
+    <div style="transform: rotate(15deg) translateY(4mm); position:relative; z-index:2"><span data-card="Qd" data-size="xl"></span></div>
+  </div>
+  <div style="position:absolute; right:20mm; top:120mm;" data-chipstack></div>
+  <div style="position:absolute; left:92mm; top:126mm;"><span data-chip="#f2b448" style="width:15mm;height:15mm"></span></div>
+  <div style="position:absolute; left:84mm; top:44mm; transform: rotate(-12deg)"><span data-butterfly style="width:21mm;height:21mm"></span></div>
+
+  <div style="position:absolute; left:18mm; right:18mm; bottom:26mm;">
+    <h1 style="font-size:58pt; max-width: 9ch;">Poker, explained simply</h1>
+    <p style="font-size:14pt; line-height:1.45; margin-top:7mm; max-width: 44ch;">
+      A friendly guide to Texas Hold'em for first-time players, and how to run your game night with the Titli Poker app.
+    </p>
+    <div class="rule" style="background: rgba(35,21,14,.2); margin-top:12mm;"></div>
+    <div style="display:flex; justify-content:space-between; margin-top:4mm; font-weight:600; font-size:10pt; opacity:.75;">
+      <span>The beginner's guide</span>
+      <span>For home games with friends and family</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ONE MINUTE -->
+<section class="page pad">
+  <h2 class="h-page">Poker in one minute</h2>
+  <p class="lede">Every hand of Texas Hold'em is a race to make the best five-card hand, or to convince everyone else to give up before the end.</p>
+
+  <div class="felt" style="margin-top:12mm; padding:9mm 9mm 8mm; color:#fff;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:6mm;">
+      <div>
+        <div class="display" style="font-size:12pt;">Your two cards</div>
+        <div style="font-size:9pt; opacity:.75; margin-bottom:3mm;">Private. Only you see them.</div>
+        <div class="hand"><span data-card="As" data-size="l"></span><span data-card="Ks" data-size="l"></span></div>
+      </div>
+      <div class="display" style="font-size:28pt; padding-top:12mm; opacity:.8;">+</div>
+      <div>
+        <div class="display" style="font-size:12pt;">Five shared cards</div>
+        <div style="font-size:9pt; opacity:.75; margin-bottom:3mm;">Face up in the middle, for everyone.</div>
+        <div class="hand"><span data-card="Kh" data-size="l"></span><span data-card="9c" data-size="l"></span><span data-card="4d" data-size="l"></span><span data-card="Kd" data-size="l"></span><span data-card="2s" data-size="l"></span></div>
+      </div>
+    </div>
+    <div style="height:1px; background:rgba(255,255,255,.25); margin:7mm 0 6mm;"></div>
+    <div style="display:flex; align-items:center; gap:7mm;">
+      <div class="hand"><span data-card="*Ks" data-size="m"></span><span data-card="*Kh" data-size="m"></span><span data-card="*Kd" data-size="m"></span><span data-card="*As" data-size="m"></span><span data-card="*9c" data-size="m"></span></div>
+      <div>
+        <div class="display" style="font-size:16pt;">Best five: Three of a Kind, Kings</div>
+        <div style="font-size:9.5pt; opacity:.85; margin-top:1mm;">Pick the strongest five out of all seven cards. Here, your King joins the two Kings on the table.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 13mm;">
+    <div>
+      <h3 style="font-size:16pt;">What you need</h3>
+      <p style="margin-top:2.5mm;">One normal deck of 52 cards with the jokers removed, two to ten players, and something to bet with. Chips are best, but buttons, coins or sweets work just as well. You can also skip the chips and simply play to see who wins each hand.</p>
+    </div>
+    <div>
+      <h3 style="font-size:16pt;">Two ways to win a hand</h3>
+      <p style="margin-top:2.5mm;"><b>Have the best hand</b> when the cards are shown at the end. That moment is called the showdown.</p>
+      <p><b>Be the last player left.</b> If you bet and everyone else folds (gives up), you win without showing anything.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:12mm; background: var(--fog); border-radius: 5mm; padding: 6mm 7mm; display:flex; gap:5mm; align-items:center;">
+    <span data-butterfly style="width:12mm;height:12mm; flex-shrink:0"></span>
+    <p style="font-size:10.5pt;">You don't have to memorise anything before your first game. Keep this guide next to you, and let the Titli Poker app track whose turn it is, what everyone's best hand is and who won.</p>
+  </div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>2</span></div>
+</section>
+
+<!-- ============================================================ KNOW YOUR CARDS -->
+<section class="page pad">
+  <h2 class="h-page">Know your cards</h2>
+  <p class="lede">A deck has 13 ranks in 4 suits. For poker, only two things matter: how high a card is, and which suit it belongs to.</p>
+
+  <h3 style="font-size:16pt; margin-top:12mm;">From highest to lowest</h3>
+  <div class="hand tight" style="margin-top:4mm;">
+    <span data-card="As" data-size="m"></span><span data-card="Kh" data-size="m"></span><span data-card="Qc" data-size="m"></span><span data-card="Jd" data-size="m"></span><span data-card="Ts" data-size="m"></span><span data-card="9h" data-size="m"></span><span data-card="8c" data-size="m"></span><span data-card="7d" data-size="m"></span><span data-card="6s" data-size="m"></span><span data-card="5h" data-size="m"></span><span data-card="4c" data-size="m"></span><span data-card="3d" data-size="m"></span><span data-card="2s" data-size="m"></span>
+  </div>
+  <div style="display:flex; align-items:center; gap:3mm; margin-top:3mm; font-size:9pt; font-weight:600; color:var(--muted);">
+    <span>Highest</span><span style="flex:1; height:2px; background: linear-gradient(90deg, var(--clay), var(--line));"></span><span>Lowest</span>
+  </div>
+  <p style="margin-top:5mm;">The Ace is the highest card, then King, Queen and Jack. The Ten is written as 10 (in the app too). After that the numbers go down to 2, the lowest card.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 12mm;">
+    <div>
+      <h3 style="font-size:16pt;">The Ace can also be low</h3>
+      <p style="margin-top:2.5mm;">For one hand only, the Ace counts as a 1: the straight A, 2, 3, 4, 5. It's the lowest possible straight.</p>
+      <div class="hand tight" style="margin-top:4mm;"><span data-card="5h" data-size="s"></span><span data-card="4c" data-size="s"></span><span data-card="3d" data-size="s"></span><span data-card="2s" data-size="s"></span><span data-card="Ah" data-size="s"></span></div>
+      <p style="margin-top:4mm;">A straight can't wrap around the corner, though. Q, K, A, 2, 3 is not a straight.</p>
+    </div>
+    <div>
+      <h3 style="font-size:16pt;">All four suits are equal</h3>
+      <p style="margin-top:2.5mm;">Spades, hearts, diamonds and clubs have the same value. A suit only matters when you collect five of the same suit, which makes a flush.</p>
+      <div style="display:flex; gap:5mm; margin-top:5mm;">
+        <span data-suit="s" style="width:11mm;height:11mm;color:var(--ink)"></span>
+        <span data-suit="h" style="width:11mm;height:11mm;color:var(--red)"></span>
+        <span data-suit="d" style="width:11mm;height:11mm;color:var(--red)"></span>
+        <span data-suit="c" style="width:11mm;height:11mm;color:var(--ink)"></span>
+      </div>
+      <p style="margin-top:4mm;">Two hands that are equal in rank are a tie, whatever their suits. The players split the pot.</p>
+    </div>
+  </div>
+
+  <div class="felt" style="margin-top:14mm; padding:7mm 8mm; color:#fff; display:flex; gap:7mm; align-items:center;">
+    <div class="hand"><span data-card="back" data-size="m"></span><span data-card="back" data-size="m"></span></div>
+    <div>
+      <div class="display" style="font-size:15pt;">Words you'll hear a lot</div>
+      <p style="font-size:9.5pt; opacity:.9; margin-top:1.5mm;"><b>Hole cards</b> are your two private cards. <b>The board</b> means the shared cards in the middle. <b>The pot</b> is all the chips bet so far, which the winner collects.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>3</span></div>
+</section>
+
+<!-- ============================================================ HANDS 1 -->
+<section class="page pad bg-cocoa">
+  <h2 class="h-page" style="color:#fff;">The ten hands, strongest first</h2>
+  <p class="lede">Any hand on this list beats every hand below it. Faded cards in the examples don't count towards the hand.</p>
+  <div data-hands="0-4" style="margin-top:10mm;"></div>
+  <div class="foot" style="color:#fff"><span>Titli Poker beginner's guide</span><span>4</span></div>
+</section>
+
+<!-- ============================================================ HANDS 2 -->
+<section class="page pad bg-cocoa">
+  <h2 class="h-page" style="color:#fff;">And the rest of the list</h2>
+  <p class="lede">Most hands you play will end up somewhere on this page. Pairs and two pair win more pots than anything else.</p>
+  <div data-hands="5-9" style="margin-top:10mm;"></div>
+  <div style="margin-top:6mm; background: rgba(255,255,255,.08); border-radius:5mm; padding:5mm 7mm;">
+    <div class="display" style="font-size:14pt; color: var(--mustard);">The two swaps beginners get wrong</div>
+    <p style="font-size:10pt; margin-top:1.5mm; opacity:.9;">A <b>flush beats a straight</b>, because five cards of one suit are harder to collect than five in a row. And a <b>full house beats a flush</b>. When in doubt, check this page or tap the book icon in the app.</p>
+  </div>
+  <div class="foot" style="color:#fff"><span>Titli Poker beginner's guide</span><span>5</span></div>
+</section>
+
+<!-- ============================================================ HOW A HAND PLAYS -->
+<section class="page pad">
+  <h2 class="h-page">How one hand plays out</h2>
+  <p class="lede">Every hand follows the same rhythm: cards come out in stages, and after each stage the players get a chance to bet.</p>
+  <div data-timeline style="margin-top:9mm;"></div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>6</span></div>
+</section>
+
+<!-- ============================================================ BETTING -->
+<section class="page pad">
+  <h2 class="h-page">Betting, without the confusion</h2>
+  <p class="lede">When it's your turn, you choose one of these moves. The app shows only the moves you're allowed to make.</p>
+
+  <div style="margin-top:9mm;" data-moves></div>
+
+  <div style="display:grid; grid-template-columns: 76mm 1fr; gap:9mm; margin-top:10mm; align-items:center;">
+    <div data-seats></div>
+    <div>
+      <h3 style="font-size:16pt;">Who goes first</h3>
+      <p style="margin-top:2.5mm;">One player is the <b>dealer</b>, marked with a D. The two players to the dealer's left put in the <b>small blind</b> and the <b>big blind</b>, two small forced bets that give everyone something to win.</p>
+      <p>Betting always moves clockwise. Before the flop, the player left of the big blind starts. On later rounds, the first player still in the hand to the dealer's left starts.</p>
+      <p>After each hand the dealer button moves one seat to the left, so everyone takes turns paying the blinds.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:8mm; background: var(--fog); border-radius:5mm; padding:5mm 7mm;">
+    <p style="font-size:10pt;"><b>When does a betting round end?</b> When every player still in the hand has either put in the same amount or gone all-in. If nobody bets at all and everyone checks, the round ends too.</p>
+  </div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>7</span></div>
+</section>
+
+<!-- ============================================================ TIES -->
+<section class="page pad">
+  <h2 class="h-page">Settling close calls</h2>
+  <p class="lede">Most arguments at the table come from two players holding the same kind of hand. These four rules settle them.</p>
+  <div data-ties style="margin-top:9mm;"></div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>8</span></div>
+</section>
+
+<!-- ============================================================ WORKED EXAMPLE -->
+<section class="page pad bg-moss">
+  <h2 class="h-page" style="color:#fff;">One hand, start to finish</h2>
+  <p class="lede">Rafi, Mitu and Nabil play a hand. Watch how each player's best hand changes as the cards come out.</p>
+  <div data-example style="margin-top:5mm;"></div>
+  <div class="foot" style="color:#fff"><span>Titli Poker beginner's guide</span><span>9</span></div>
+</section>
+
+<!-- ============================================================ APP 1 -->
+<section class="page pad bg-caramel">
+  <h2 class="h-page">Setting up the app</h2>
+  <p class="lede">Open Titli Poker on one phone. You'll pass that phone around the table, so nobody needs to install anything.</p>
+  <div style="display:flex; gap:10mm; margin-top:10mm;">
+    <div style="flex:1">
+      <div class="phone"><div class="screen"><img src="shots/s1b-form.png" /></div></div>
+      <div class="caption"><h4>Set up the table</h4>Choose how many players there are and type their names in seating order, going clockwise. Keep <b>private mode</b> on when you share one phone. Turn on <b>chip tracking</b> if you want the app to run the betting.</div>
+    </div>
+    <div style="flex:1">
+      <div class="phone"><div class="screen"><img src="shots/s3-handoff.png" /></div></div>
+      <div class="caption"><h4>Pass the phone</h4>Deal two cards from your deck to everyone, then tap <b>Pass the phone round</b>. The screen shows whose turn it is to enter their cards, so everyone else knows to look away.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>10</span></div>
+</section>
+
+<!-- ============================================================ APP 2 -->
+<section class="page pad bg-cocoa">
+  <h2 class="h-page" style="color:#fff;">Playing a hand in the app</h2>
+  <p class="lede">Cards stay face down on the shared screen. Only the player holding the phone gets to see their own.</p>
+  <div style="display:flex; gap:10mm; margin-top:10mm;">
+    <div style="flex:1">
+      <div class="phone"><div class="screen"><img src="shots/s4-picker.png" /></div></div>
+      <div class="caption"><h4>Enter your two cards</h4>Tap the rank under the right suit. After the second card, your cards turn face down and the phone moves on to the next player.</div>
+    </div>
+    <div style="flex:1">
+      <div class="phone"><div class="screen"><img src="shots/s6-peek.png" /></div></div>
+      <div class="caption"><h4>Press and hold to peek</h4>On your turn to bet, press and hold on your cards to look at them and see your best hand so far. Let go and they hide again.</div>
+    </div>
+  </div>
+  <div class="foot" style="color:#fff"><span>Titli Poker beginner's guide</span><span>11</span></div>
+</section>
+
+<!-- ============================================================ APP 3 -->
+<section class="page pad">
+  <h2 class="h-page">Seeing who won, and why</h2>
+  <p class="lede">When the last card is out and the betting is done, the app turns the remaining cards over and explains the result.</p>
+  <div style="display:flex; gap:10mm; margin-top:10mm;">
+    <div style="flex:1">
+      <div class="phone"><div class="screen"><img src="shots/s9-flop-picker.png" /></div></div>
+      <div class="caption"><h4>Add the shared cards</h4>When the flop, turn and river are laid on the table, tap the empty slots on the green table and pick the same cards. Tap a table card later if you need to fix it.</div>
+    </div>
+    <div style="flex:1">
+      <div class="phone"><div class="screen"><img src="shots/s10-showdown.png" /></div></div>
+      <div class="caption"><h4>See who won, and why</h4>The winner's five cards are highlighted, and the app explains how they beat each other player, kickers included. Then tap <b>Deal the next hand</b>.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>12</span></div>
+</section>
+
+<!-- ============================================================ CHEAT CARD -->
+<section class="page pad">
+  <h2 class="h-page">Keep this at the table</h2>
+  <p class="lede">Cut along the dashed line and leave the card where everyone can see it.</p>
+  <div style="margin-top:9mm; border: 2px dashed var(--muted); border-radius: 7mm; padding: 4mm;">
+    <div style="background: var(--cocoa); color:#fff; border-radius:5mm; padding:8mm 8mm 7mm; display:grid; grid-template-columns: 1.15fr 1fr; gap: 8mm;">
+      <div>
+        <div style="display:flex; align-items:center; gap:2mm;"><span data-butterfly style="width:8mm;height:8mm"></span><span class="display" style="font-size:13pt">Hands, strongest first</span></div>
+        <div data-mini-hands style="margin-top:4mm;"></div>
+      </div>
+      <div>
+        <div class="display" style="font-size:13pt">Order of a hand</div>
+        <div data-mini-order style="margin-top:3mm;"></div>
+        <div class="display" style="font-size:13pt; margin-top:7mm;">Your moves</div>
+        <div data-mini-moves style="margin-top:3mm;"></div>
+      </div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:6mm; font-size:9.5pt;">Best five cards out of seven. Suits never break a tie. Equal hands split the pot.</p>
+  <div class="foot"><span>Titli Poker beginner's guide</span><span>13</span></div>
+</section>
+
+<!-- ============================================================ BACK -->
+<section class="page bg-clay">
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 30mm;">
+    <span data-butterfly data-mono="#ffffff" style="width:30mm;height:30mm"></span>
+    <h2 style="font-size:36pt; margin-top:10mm; max-width: 14ch;">Shuffle up and have fun</h2>
+    <p style="font-size:13pt; margin-top:6mm; max-width: 40ch; opacity:.9;">The best way to learn poker is to play a few hands. Let the app do the counting while you enjoy the game with your people.</p>
+  </div>
+  <div class="foot" style="color:#fff; justify-content:center;"><span>Titli Poker</span></div>
+</section>
+
+<script>
+const SUIT = {
+  h: '<path d="M12 21.2s-7.6-4.7-9.7-9.3C.8 8.4 2.9 4.4 6.6 4.4c2.1 0 3.7 1.1 5.4 3.3 1.7-2.2 3.3-3.3 5.4-3.3 3.7 0 5.8 4 4.3 7.5-2.1 4.6-9.7 9.3-9.7 9.3z"/>',
+  d: '<path d="M12 2.2 20.2 12 12 21.8 3.8 12z"/>',
+  s: '<path d="M12 2.4S3.8 8.5 3.8 13.6c0 2.6 2 4.5 4.4 4.5 1.3 0 2.4-.5 3.1-1.3-.2 1.9-1 3.5-2.4 4.9h6.2c-1.4-1.4-2.2-3-2.4-4.9.7.8 1.8 1.3 3.1 1.3 2.4 0 4.4-1.9 4.4-4.5 0-5.1-8.2-11.2-8.2-11.2z"/>',
+  c: '<circle cx="12" cy="7.2" r="4.3"/><circle cx="6.9" cy="13.4" r="4.3"/><circle cx="17.1" cy="13.4" r="4.3"/><path d="M10.6 13.5h2.8c.2 3 1.1 5 2.8 7.1H7.8c1.7-2.1 2.6-4.1 2.8-7.1z"/>',
+};
+const suitSvg = (s) => `<svg viewBox="0 0 24 24" fill="currentColor">${SUIT[s]}</svg>`;
+const BUTTERFLY = (up = "#c0603a", low = "#f2b448", body = "#23150e") => `<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block">
+  <path d="M31 31C25 15 12 6 6.5 12.5 1.8 18 6 29.5 15 32.5c5.5 1.8 11 .8 16-1.5z" fill="${up}"/>
+  <path d="M33 31c6-16 19-25 24.5-18.5C62.2 18 58 29.5 49 32.5c-5.5 1.8-11 .8-16-1.5z" fill="${up}"/>
+  <path d="M31 34c-8 0-17.5 4.5-17 12.5.4 6 6.8 8.3 11 5 4.2-3.3 6-10.5 6-17.5z" fill="${low}"/>
+  <path d="M33 34c8 0 17.5 4.5 17 12.5-.4 6-6.8 8.3-11 5-4.2-3.3-6-10.5-6-17.5z" fill="${low}"/>
+  <rect x="29.6" y="22" width="4.8" height="30" rx="2.4" fill="${body}"/>
+  <path d="M31 22c-1-5-3.5-8.5-7-10M33 22c1-5 3.5-8.5 7-10" stroke="${body}" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
+
+function card(code, size = "m") {
+  let cls = "";
+  if (code.startsWith("~")) { cls += " dim"; code = code.slice(1); }
+  if (code.startsWith("*")) { cls += " hl"; code = code.slice(1); }
+  if (code === "back") return `<span class="card back c-${size}${cls}"></span>`;
+  if (code === "empty") return `<span class="card empty c-${size}${cls}"></span>`;
+  const r = code.slice(0, -1).replace("T", "10"), s = code.slice(-1);
+  const red = s === "h" || s === "d";
+  return `<span class="card c-${size} ${red ? "red" : "blk"}${cls}"><span class="r">${r}${suitSvg(s)}</span><span class="pip">${suitSvg(s)}</span></span>`;
+}
+const hand = (codes, size = "m", tight) => `<span class="hand${tight ? " tight" : ""}">${codes.split(" ").map((c) => card(c, size)).join("")}</span>`;
+const avatar = (name, bg, fg = "#fff", size = 9) => `<span class="avatar" style="width:${size}mm;height:${size}mm;background:${bg};color:${fg};font-size:${size * 1.25}pt">${name[0]}</span>`;
+const chipSvg = (color) => `<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="11" fill="${color}"/><circle cx="12" cy="12" r="11" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4.3 4.3"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></svg>`;
+
+document.querySelectorAll("[data-card]").forEach((el) => (el.outerHTML = card(el.dataset.card, el.dataset.size || "m")));
+document.querySelectorAll("[data-suit]").forEach((el) => (el.innerHTML = suitSvg(el.dataset.suit), el.style.display = "inline-block"));
+document.querySelectorAll("[data-butterfly]").forEach((el) => {
+  const m = el.dataset.mono;
+  el.innerHTML = m ? BUTTERFLY(m, m, m) : BUTTERFLY();
+  el.style.display = "inline-block";
+});
+document.querySelectorAll("[data-chip]").forEach((el) => (el.innerHTML = chipSvg(el.dataset.chip), el.style.display = "inline-block"));
+document.querySelectorAll("[data-chipstack]").forEach((el) => {
+  el.innerHTML = ["#c0603a", "#f2b448", "#23150e", "#c0603a", "#f2b448"].map((c) => `<div style="width:17mm;height:4.2mm;margin-top:-1mm;border-radius:50%;border:2px solid #fff;background:${c}"></div>`).join("");
+  el.style.display = "flex"; el.style.flexDirection = "column-reverse";
+});
+
+/* --- hand rankings --- */
+const HANDS = [
+  ["Royal Flush", "10, J, Q, K and A, all in one suit. The best hand in poker, and very rare.", "Ah Kh Qh Jh Th"],
+  ["Straight Flush", "Five cards in a row, all in the same suit.", "9s 8s 7s 6s 5s"],
+  ["Four of a Kind", "All four cards of one rank. The fifth card is a spare.", "Qs Qh Qd Qc ~7h"],
+  ["Full House", "Three cards of one rank plus a pair of another. Said as \"Kings full of Fours\".", "Ks Kh Kd 4c 4h"],
+  ["Flush", "Any five cards of the same suit. They don't have to be in order.", "Ad Jd 8d 6d 2d"],
+  ["Straight", "Five cards in a row with mixed suits. 10, J, Q, K, A is the highest straight.", "Tc 9d 8h 7s 6c"],
+  ["Three of a Kind", "Three cards of the same rank. Also called trips or a set.", "7s 7h 7d ~Kc ~3h"],
+  ["Two Pair", "Two different pairs. The higher pair is compared first.", "Js Jh 5d 5c ~Ah"],
+  ["One Pair", "Two cards of the same rank. The most common winning hand.", "Ts Th ~Ad ~8c ~4h"],
+  ["High Card", "No pair or better, so your highest card plays. Ace high beats King high.", "As ~Th ~8d ~5c ~3h"],
+];
+document.querySelectorAll("[data-hands]").forEach((el) => {
+  const [a, b] = el.dataset.hands.split("-").map(Number);
+  el.innerHTML = HANDS.slice(a, b + 1).map(([n, d, cards], i) => `
+    <div style="display:grid; grid-template-columns: 1fr auto; gap:6mm; align-items:center; padding: 5.4mm 0; ${i ? "border-top:1px solid rgba(255,255,255,.14);" : ""}">
+      <div>
+        <div style="display:flex; align-items:baseline; gap:3mm;">
+          <span class="display" style="font-size:20pt; color:#fff;">${n}</span>
+        </div>
+        <div style="font-size:10pt; color:rgba(255,255,255,.75); margin-top:1.2mm; max-width: 60ch;">${d}</div>
+      </div>
+      ${hand(cards, "l")}
+    </div>`).join("");
+});
+
+/* --- timeline --- */
+const STEPS = [
+  ["Blinds go in", "The two players left of the dealer put in the small and big blind. Nobody has seen a card yet.", `<div style="display:flex;gap:2mm;align-items:center">${avatar("S","#3f8a4f")}<span style="width:6mm;height:6mm;display:inline-block">${chipSvg("#f2b448")}</span>${avatar("B","#8cc3e6","#23150e")}<span style="width:6mm;height:6mm;display:inline-block">${chipSvg("#f2b448")}</span><span style="width:6mm;height:6mm;display:inline-block">${chipSvg("#c0603a")}</span></div>`],
+  ["Two cards each", "The dealer gives every player two cards face down. Look at yours, then keep them hidden.", hand("back back", "s")],
+  ["First betting round", "Starting left of the big blind, each player folds, calls the big blind or raises.", `<span style="display:flex;gap:1.5mm">${["Fold","Call","Raise"].map((t,i)=>`<span style="font-weight:700;font-size:9pt;padding:1.6mm 3mm;border-radius:2.5mm;background:${i===2?"var(--ink)":"#fff"};color:${i===2?"#fff":"var(--ink)"}">${t}</span>`).join("")}</span>`],
+  ["The flop", "Three shared cards go face up. Another round of betting follows.", hand("Kh 9c 4d empty empty", "s")],
+  ["The turn", "A fourth shared card. Another round of betting.", hand("Kh 9c 4d Qc empty", "s")],
+  ["The river", "The fifth and final shared card, then the last round of betting.", hand("Kh 9c 4d Qc 2s", "s")],
+  ["Showdown", "Everyone still in shows their cards. The best five-card hand wins the pot.", `<span style="display:flex;gap:2mm;align-items:center">${hand("*Qh *Qd", "s")}<span class="display" style="font-size:10pt;">wins</span></span>`],
+];
+document.querySelector("[data-timeline]").innerHTML = STEPS.map(([t, d, art], i) => `
+  <div style="display:grid; grid-template-columns: 7mm 1fr 62mm; gap:5mm; align-items:center; min-height: 26mm;">
+    <div style="position:relative; height:100%; display:flex; justify-content:center;">
+      <span style="position:absolute; top:${i ? 0 : "50%"}; bottom:${i === STEPS.length - 1 ? "50%" : 0}; width:2px; background: var(--line);"></span>
+      <span style="position:relative; align-self:center; width:5mm; height:5mm; border-radius:50%; background:${i === STEPS.length - 1 ? "var(--clay)" : i >= 3 ? "var(--moss)" : "var(--mustard)"}; border: 1.2mm solid #fff; box-shadow: 0 0 0 1px var(--line);"></span>
+    </div>
+    <div>
+      <div class="display" style="font-size:15pt;">${t}</div>
+      <div style="font-size:10pt; color: var(--muted); margin-top:1mm;">${d}</div>
+    </div>
+    <div class="felt" style="height:20mm; display:flex; align-items:center; justify-content:center; padding: 0 3mm; ${i === 0 || i === 2 ? "background: var(--fog); box-shadow:none;" : ""}">${art}</div>
+  </div>`).join("");
+
+/* --- moves --- */
+const MOVES = [
+  ["Check", "Pass without putting in chips. Only possible when nobody has bet in this round.", "#f1edea", "#23150e"],
+  ["Call", "Put in exactly enough to match the biggest bet so far.", "#f1edea", "#23150e"],
+  ["Bet or raise", "Put in more chips than anyone else. The others must then call, raise again or fold.", "#23150e", "#fff"],
+  ["Fold", "Give up your cards. You can't win this hand, but you won't lose any more chips in it.", "#f1edea", "#23150e"],
+  ["All-in", "Bet every chip you have left. You can still win the part of the pot you matched.", "#c0603a", "#fff"],
+];
+document.querySelector("[data-moves]").innerHTML = `<div style="display:grid; grid-template-columns: 1fr 1fr; gap:3.5mm;">` + MOVES.map(([t, d, bg, fg], i) => `
+  <div style="background:${bg}; color:${fg}; border-radius:4.5mm; padding:4.5mm 5.5mm; ${i === 4 ? "grid-column: span 2;" : ""}">
+    <div class="display" style="font-size:15pt;">${t}</div>
+    <div style="font-size:9.5pt; opacity:.8; margin-top:1mm;">${d}</div>
+  </div>`).join("") + `</div>`;
+
+/* --- seats --- */
+const seatNames = [["Rafi", "#c0603a", "#fff", "Dealer"], ["Mitu", "#3f8a4f", "#fff", "Small blind"], ["Nabil", "#f2b448", "#23150e", "Big blind"], ["Sara", "#8cc3e6", "#23150e", "Acts first"], ["Tanvir", "#8a4f7d", "#fff", ""]];
+(function () {
+  const W = 76, H = 70, cx = W / 2, cy = H / 2, rx = 30, ry = 25;
+  let html = `<div style="position:relative; width:${W}mm; height:${H}mm;">
+    <div class="felt" style="position:absolute; left:${cx - 21}mm; top:${cy - 15}mm; width:42mm; height:30mm; border-radius:15mm; display:grid; place-items:center;">
+      <span style="color:#fff; font-weight:700; font-size:8pt; opacity:.85; text-align:center">Clockwise<br/>&#8635;</span>
+    </div>`;
+  seatNames.forEach(([n, bg, fg, role], i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / seatNames.length;
+    const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+    html += `<div style="position:absolute; left:${x}mm; top:${y}mm; transform: translate(-50%,-50%); text-align:center; width:22mm;">
+      <div style="position:relative; display:inline-block">${avatar(n, bg, fg, 10)}${i === 0 ? `<span style="position:absolute; right:-1.5mm; bottom:-1mm; width:4.6mm; height:4.6mm; border-radius:50%; background:#fff; border:1.4px solid var(--ink); font-family:'Familjen Grotesk'; font-weight:700; font-size:6.5pt; display:grid; place-items:center;">D</span>` : ""}</div>
+      <div style="font-size:7.5pt; font-weight:700; line-height:1.1; margin-top:.6mm">${n}</div>
+      ${role ? `<div style="font-size:6.8pt; color: var(--clay); font-weight:700; line-height:1.1">${role}</div>` : ""}
+    </div>`;
+  });
+  document.querySelector("[data-seats]").innerHTML = html + `</div>`;
+})();
+
+/* --- ties --- */
+const TIES = [
+  ["The kicker decides", "Both players have a pair of Aces. Compare the next highest card, called the kicker. Rafi's King beats Mitu's Queen.",
+    `<div style="display:flex; flex-direction:column; gap:2mm">
+      <div style="display:flex;align-items:center;gap:2mm">${avatar("R", "#c0603a", "#fff", 7)}${hand("*As *Ad *Kc ~7h ~4s", "s", true)}</div>
+      <div style="display:flex;align-items:center;gap:2mm">${avatar("M", "#3f8a4f", "#fff", 7)}${hand("*Ah *Ac *Qd ~7h ~4s", "s", true)}</div></div>`],
+  ["Only five cards count", "Your hand is never more than five cards. If the sixth and seventh cards are different, they don't matter at all.",
+    hand("*Ks *Kh *Kd *9c *6s ~3h ~2c", "s", true)],
+  ["Playing the board", "Sometimes the five shared cards are the best hand for everyone, like this straight. Then all remaining players tie and split the pot.",
+    hand("*8s *9h *Tc *Jd *Qs", "s", true)],
+  ["Suits never break ties", "A flush in hearts and a flush in clubs are compared by their cards, highest first. If every card matches in rank, it's a split.",
+    `<div style="display:flex; flex-direction:column; align-items:center; gap:1.5mm">${hand("Ah Th 8h 6h 3h", "xs", true)}<span class="display" style="font-size:9pt">ties with</span>${hand("Ac Tc 8c 6c 3c", "xs", true)}</div>`],
+];
+document.querySelector("[data-ties]").innerHTML = TIES.map(([t, d, art], i) => `
+  <div style="display:grid; grid-template-columns: 1fr 78mm; gap:8mm; align-items:center; padding: 5.4mm 0; ${i ? "border-top:1px solid var(--line);" : ""}">
+    <div>
+      <div class="display" style="font-size:17pt;">${t}</div>
+      <div style="font-size:10.5pt; color: var(--ink); opacity:.8; margin-top:1.5mm;">${d}</div>
+    </div>
+    <div style="background: var(--fog); border-radius:5mm; padding:5mm; display:flex; justify-content:center;">${art}</div>
+  </div>`).join("") + `
+  <div style="margin-top:4mm; background: var(--cocoa); color:#fff; border-radius:5mm; padding:5.5mm 7mm;">
+    <p style="font-size:10pt;"><b style="color:var(--mustard)">Don't worry about doing this in your head.</b> At the showdown, Titli Poker compares every hand and writes out exactly which card decided it.</p>
+  </div>`;
+
+/* --- worked example --- */
+const EX = [
+  ["Before the flop", "Rafi is dealt the Ace and King of spades, a strong start, and raises to 60. Mitu has a pair of Queens and calls. Nabil looks at a 7 and a 2 of different suits, the weakest starting hand there is, and folds.", "empty empty empty empty empty",
+    [["Rafi", "#c0603a", "As Ks", "Ace-King, same suit"], ["Mitu", "#3f8a4f", "Qh Qd", "Pair of Queens"], ["Nabil", "#f2b448", "7c 2h", "Folded"]]],
+  ["The flop", "A King, a 9 and a 4 land on the table. Rafi now has a pair of Kings with an Ace beside it, which puts Rafi ahead. Rafi bets 80 and Mitu calls.", "Kh 9c 4d empty empty",
+    [["Rafi", "#c0603a", "As Ks", "Pair of Kings, ahead"], ["Mitu", "#3f8a4f", "Qh Qd", "Pair of Queens"]]],
+  ["The turn", "A Queen arrives and gives Mitu three of a kind. Now Mitu is ahead and bets 150. Rafi still believes the Kings are best and calls.", "Kh 9c 4d Qc empty",
+    [["Rafi", "#c0603a", "As Ks", "Pair of Kings"], ["Mitu", "#3f8a4f", "Qh Qd", "Three Queens, ahead"]]],
+  ["The river and the showdown", "A 2 changes nothing. Both players check and turn over their cards. Mitu's three Queens beat Rafi's pair of Kings, and Mitu wins the 600-chip pot.", "Kh 9c 4d Qc 2s",
+    [["Rafi", "#c0603a", "As Ks", "Pair of Kings"], ["Mitu", "#3f8a4f", "*Qh *Qd", "Three of a Kind, wins"]]],
+];
+document.querySelector("[data-example]").innerHTML = EX.map(([t, d, board, players], i) => `
+  <div style="display:grid; grid-template-columns: 1fr 70mm; gap:6mm; align-items:center; padding: 3.4mm 0; ${i ? "border-top:1px solid rgba(255,255,255,.2);" : ""}">
+    <div>
+      <div class="display" style="font-size:15pt; color:#fff">${t}</div>
+      <div style="font-size:9.8pt; color: rgba(255,255,255,.85); margin-top:1.2mm;">${d}</div>
+      <div style="margin-top:2.2mm">${hand(board, "xs", true)}</div>
+    </div>
+    <div style="background:#fff; color: var(--ink); border-radius:4.5mm; padding:3mm 4mm;">
+      ${players.map(([n, bg, h, label], j) => `<div style="display:flex; align-items:center; gap:2.5mm; padding:1.4mm 0; ${j ? "border-top:1px solid var(--line);" : ""}">
+        ${avatar(n, bg, bg === "#f2b448" ? "#23150e" : "#fff", 6.5)}
+        ${hand(h, "xs", true)}
+        <span style="font-size:8.5pt; font-weight:700; line-height:1.15; ${label.includes("wins") || label.includes("ahead") ? "color: var(--clay)" : label === "Folded" ? "color: var(--muted)" : ""}">${label}</span>
+      </div>`).join("")}
+    </div>
+  </div>`).join("") + `
+  <div style="margin-top:3mm; background: rgba(0,0,0,.18); border-radius:5mm; padding:4mm 6mm;">
+    <p style="font-size:9.8pt; color:#fff"><b style="color: var(--mustard)">The lesson:</b> the best hand can change with every card. Rafi led after the flop, but the turn handed the lead to Mitu. The pot goes to whoever is best after the river.</p>
+  </div>`;
+
+/* --- cheat card --- */
+document.querySelector("[data-mini-hands]").innerHTML = HANDS.map(([n, , cards], i) => `
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:3mm; padding:1.25mm 0; ${i ? "border-top:1px solid rgba(255,255,255,.12);" : ""}">
+    <span style="font-size:9.5pt; font-weight:700;">${n}</span>${hand(cards, "xs", true)}
+  </div>`).join("");
+document.querySelector("[data-mini-order]").innerHTML = [["Blinds", "Two forced bets left of the dealer"], ["Deal", "Two private cards each, then bet"], ["Flop", "Three shared cards, then bet"], ["Turn", "Fourth shared card, then bet"], ["River", "Fifth shared card, then bet"], ["Showdown", "Best five cards wins"]]
+  .map(([t, d]) => `<div style="display:grid; grid-template-columns: 19mm 1fr; gap:2mm; font-size:9pt; padding:.9mm 0;"><b style="color: var(--mustard)">${t}</b><span style="opacity:.85">${d}</span></div>`).join("");
+document.querySelector("[data-mini-moves]").innerHTML = [["Check", "Pass when there's no bet"], ["Call", "Match the bet"], ["Raise", "Bet more"], ["Fold", "Give up the hand"], ["All-in", "Bet everything"]]
+  .map(([t, d]) => `<div style="display:grid; grid-template-columns: 19mm 1fr; gap:2mm; font-size:9pt; padding:.9mm 0;"><b style="color: var(--mustard)">${t}</b><span style="opacity:.85">${d}</span></div>`).join("");
+window.__ready = true;
+</script>
+</body>
+</html>

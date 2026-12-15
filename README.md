@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Titli Poker
 
-## Getting Started
+A Texas Hold'em helper for playing with real cards at home. Enter the cards each player was dealt, street by street, and Titli Poker shows each player's best hand as the game goes. At the end it says who won and explains why.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To use it from phones on the same Wi-Fi, start it with `npm run dev -- -H 0.0.0.0` and open `http://<this-computer's-IP>:3000` on the phone.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- 2 to 10 players with names
+- Step-by-step flow: pre-flop, flop, turn, river, showdown
+- Optional chip tracking: blinds, turn order, check/call/raise/fold/all-in, pot and side pots, rebuys
+- Live best-hand label and strength bar for every player
+- Showdown explanation: how the winning hand was made, why it beat each other hand (including kickers), and split pots
+- Hand rankings cheat sheet and betting glossary
+- "Random cards" button for practice
+- Private mode (on by default) for one shared phone: a "pass the phone" screen for each player, cards face down until showdown, press and hold to peek at your own cards
+- The game survives a page refresh (saved in the browser)
 
-To learn more about Next.js, take a look at the following resources:
+## Code map
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/evaluator.ts`: hand evaluation (best 5 of 7)
+- `src/lib/explain.ts`: plain-language "why X beat Y"
+- `src/lib/game.ts`: game state, betting engine, side pots
+- `src/components/`: UI (motion for animation)
